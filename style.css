@@ -1,0 +1,153 @@
+/* ----------------------------
+   Base Styles (Mobile First)
+----------------------------- */
+
+:root {
+    --primary: #0059ff;
+    --dark: #222;
+    --light: #f5f5f5;
+    --transition: 0.3s ease;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Navigation */
+.header {
+    background: white;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(to right, #0059ff, #00c6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: white;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 1rem;
+    transition: transform var(--transition);
+}
+
+.hero-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Keyframe Animation */
+.fade-in {
+    opacity: 0;
+    animation: fade 2s forwards;
+}
+
+@keyframes 
+fade {
+    to { opacity: 1; }
+}
+
+/* About Section */
+.about, .projects, .contact {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+/* Projects Section (GRID) */
+.project-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Contact Button */
+.contact-btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.contact-btn:hover {
+    background: #003ec2;
+    transform: scale(1.05);
+}
+
+/* ----------------------------
+   Media Queries
+----------------------------- */
+
+/* Tablet */
+@media (min-width: 600px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .about, .projects, .contact {
+        width: 70%;
+        margin: auto;
+    }
+}
